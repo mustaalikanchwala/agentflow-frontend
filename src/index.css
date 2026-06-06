@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bauhaus-white text-bauhaus-black font-outfit;
+  }
+}
+
+/* Blinking animation for agent running */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-blink {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+/* Mechanical sequence loading keyframes for 3 rotating squares */
+@keyframes mechanicalRotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+    background-color: #121212;
+  }
+  33% {
+    transform: rotate(45deg) scale(1.25);
+    background-color: #D02020; /* bauhaus-red */
+  }
+  66% {
+    transform: rotate(90deg) scale(1);
+    background-color: #1040C0; /* bauhaus-blue */
+  }
+  100% {
+    transform: rotate(135deg) scale(1);
+    background-color: #F0C020; /* bauhaus-yellow */
+  }
+}
+
+.animate-bauhaus-square-1 {
+  animation: mechanicalRotate 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation-delay: 0s;
+}
+
+.animate-bauhaus-square-2 {
+  animation: mechanicalRotate 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation-delay: 0.3s;
+}
+
+.animate-bauhaus-square-3 {
+  animation: mechanicalRotate 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation-delay: 0.6s;
+}
+
+/* Custom Bauhaus poster dot-grid pattern background */
+.bg-dot-grid {
+  background-image: radial-gradient(#12121220 2px, transparent 2px);
+  background-size: 20px 20px;
+}
